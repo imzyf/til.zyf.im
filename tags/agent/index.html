@@ -7,288 +7,30 @@
         sync();
         addEventListener("scroll", sync, { passive: true });
       })();
-    </script><div class="site-header-bar"><header class="site-header"><div class="site-brand"><a href="/" class="site-title" aria-label="TIL — Today I Learned">T<span class="til-x"><span>oday</span></span><span class="til-x"><span>&nbsp;</span></span>I<span class="til-x"><span>&nbsp;</span></span>L<span class="til-x"><span>earned</span></span></a><span class="site-tagline">want to remember, and might want to share.</span></div><nav class="site-nav"><a href="/archives/">archives</a><a href="/tags/" class="active">tags</a><a href="/search/">search</a></nav></header></div><main class="site-main width-note"><h1 class="page-title no-mark" data-astro-cid-aezt6mnq>#agent</h1><p class="page-lede" data-astro-cid-aezt6mnq>3 notes</p><div class="note-stack" data-astro-cid-aezt6mnq><article class="card card-shell" data-href="/posts/260620-spec-kit-vs-superpowers-vs-gstack/" data-astro-cid-e6jgshqh><a href="/tags/ai/" class="chip" data-astro-cid-e6jgshqh>ai</a><header class="card-meta" data-astro-cid-e6jgshqh><p class="meta" data-astro-cid-e6jgshqh><time datetime="2026-06-20T00:00:00.000Z" data-astro-cid-e6jgshqh>2026-06-20</time><span class="tags" data-astro-cid-e6jgshqh><a href="/tags/ai/" class="tag" data-astro-cid-e6jgshqh>#ai</a><a href="/tags/claude-code/" class="tag" data-astro-cid-e6jgshqh>#claude-code</a><a href="/tags/agent/" class="tag" data-astro-cid-e6jgshqh>#agent</a></span></p><h2 data-astro-cid-e6jgshqh><a href="/posts/260620-spec-kit-vs-superpowers-vs-gstack/" data-astro-cid-e6jgshqh>spec-kit vs. superpowers vs. gstack:三种 coding agent 工作流框架</a></h2></header><div class="card-body" data-astro-cid-e6jgshqh><div class="prose" data-astro-cid-e6jgshqh><p>三个都是套在 coding agent(主要是 Claude Code) 外面的工作流框架，但把它们放一起比不是因为像，而是因为<strong>它们赌的「正确性从哪来」是三个不同的答案</strong>:spec-kit 赌<strong>规格</strong>,superpowers 赌<strong>流程纪律</strong>,gstack 赌<strong>多视角评审</strong>。选型不是比谁命令多，是认领你当前最缺哪一种。</p>
+    </script><div class="site-header-bar"><header class="site-header"><div class="site-brand"><a href="/" class="site-title" aria-label="TIL — Today I Learned">T<span class="til-x"><span>oday</span></span><span class="til-x"><span>&nbsp;</span></span>I<span class="til-x"><span>&nbsp;</span></span>L<span class="til-x"><span>earned</span></span></a><span class="site-tagline">want to remember, and might want to share.</span></div><nav class="site-nav"><a href="/archives/">archives</a><a href="/tags/" class="active">tags</a><a href="/search/">search</a></nav></header></div><main class="site-main width-note"><h1 class="page-title no-mark" data-astro-cid-aezt6mnq>#agent</h1><p class="page-lede" data-astro-cid-aezt6mnq>1 note</p><div class="note-stack" data-astro-cid-aezt6mnq><article class="card card-shell" data-href="/posts/260620-spec-kit-vs-superpowers-vs-gstack/" data-astro-cid-e6jgshqh><a href="/tags/ai/" class="chip" data-astro-cid-e6jgshqh>ai</a><header class="card-meta" data-astro-cid-e6jgshqh><p class="meta" data-astro-cid-e6jgshqh><time datetime="2026-06-20T00:00:00.000Z" data-astro-cid-e6jgshqh>2026-06-20</time><span class="updated" data-astro-cid-e6jgshqh>updated <time datetime="2026-12-09T00:00:00.000Z" data-astro-cid-e6jgshqh>2026-12-09</time></span><span class="tags" data-astro-cid-e6jgshqh><a href="/tags/ai/" class="tag" data-astro-cid-e6jgshqh>#ai</a><a href="/tags/claude-code/" class="tag" data-astro-cid-e6jgshqh>#claude-code</a><a href="/tags/agent/" class="tag" data-astro-cid-e6jgshqh>#agent</a></span></p><h2 data-astro-cid-e6jgshqh><a href="/posts/260620-spec-kit-vs-superpowers-vs-gstack/" data-astro-cid-e6jgshqh>Spec Kit、Superpowers 和 gstack 分别在哪一步约束 Coding Agent</a></h2></header><div class="card-body" data-astro-cid-e6jgshqh><div class="prose" data-astro-cid-e6jgshqh><p>给 Coding Agent 增加工作流时，可以先判断问题出现在哪一步。需求在多次交接后变形，需要有可审阅的规格。已经商定的设计在实现时被跳过，需要有执行和复核步骤。方案缺少产品或工程检查，需要有人在相应阶段提出具体问题。三个项目的默认工作流提供了不同的切入点。</p>
 <table>
 <thead>
 <tr>
-<th>框架</th>
-<th>出身</th>
-<th>赌注</th>
-<th>载体</th>
+<th>需要解决的问题</th>
+<th>工作流提供的检查点</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>spec-kit</td>
-<td>GitHub 官方</td>
-<td>规格是可执行的唯一真理</td>
-<td><code>specify</code> CLI + <code>/speckit.*</code> 命令</td>
+<td>需求、技术决策和实现任务散落在聊天里</td>
+<td><a href="https://github.com/github/spec-kit/blob/main/docs/quickstart.md">Spec Kit</a> 把需求、实现方案和任务清单分别写成 <code>spec.md</code>、<code>plan.md</code> 和 <code>tasks.md</code>。交接时可以沿文件追溯某项任务对应的需求和技术决策。</td>
 </tr>
 <tr>
-<td>superpowers</td>
-<td>Jesse Vincent (obra)</td>
-<td>流程纪律逼出质量</td>
-<td>自动触发的 skills 插件</td>
+<td>设计已经明确，执行时容易漏掉测试或偏离规格</td>
+<td><a href="https://github.com/obra/superpowers#the-basic-workflow">Superpowers</a> 用 skills 约束设计、计划和执行。在 subagent 流程里，每项任务先检查规格符合性，再检查代码质量。实现阶段以失败测试作为 TDD 的起点。</td>
 </tr>
 <tr>
-<td>gstack</td>
-<td>Garry Tan (YC)</td>
-<td>多角色评审补单视角盲区</td>
-<td>23 个纯 Markdown slash command</td>
+<td>计划或实现只经过单一视角的检查</td>
+<td><a href="https://github.com/garrytan/gstack">gstack</a> 用不同的 skills 分别检查产品问题、架构与测试计划，并在实现后通过 <code>/review</code> 审查改动、通过 <code>/qa</code> 检查实际行为。</td>
 </tr>
 </tbody>
 </table>
-<p>三者都是 MIT，都不止支持 Claude Code(各自能跨 7-30+ 个 agent),都不锁厂商——这些都不是差异点，差异全在下面。</p>
-<h2 id="spec-kit规格是唯一真理来源">spec-kit:规格是唯一真理来源</h2>
-<p>GitHub 官方的 <strong>Spec-Driven Development</strong>。核心主张一句话：<strong>规格是源码，代码是规格的编译产物</strong>。你维护的是 <code>spec.md</code> 不是 <code>.py</code>;改需求改 spec，再 implement。产物 <code>spec.md → plan.md → tasks.md</code> 被当成 agent 无关的规格层——换 agent 不换规格。</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">uv</span><span style="color:#032F62"> tool</span><span style="color:#032F62"> install</span><span style="color:#032F62"> specify-cli</span><span style="color:#005CC5"> --from</span><span style="color:#032F62"> git+https://github.com/github/spec-kit.git@vX.Y.Z</span></span>
-<span class="line"><span style="color:#6F42C1">specify</span><span style="color:#032F62"> init</span><span style="color:#032F62"> my-project</span><span style="color:#005CC5"> --integration</span><span style="color:#032F62"> copilot</span></span></code></pre>
-<p>然后在 agent 里按顺序走命令，每步落一个文件：</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/speckit.constitution   # 立项目宪法 (不可动的原则)</span></span>
-<span class="line"><span>/speckit.specify        # 写「做什么 / 为什么」→ spec.md</span></span>
-<span class="line"><span>/speckit.clarify        # 澄清模糊点 (可选，建议 plan 前跑)</span></span>
-<span class="line"><span>/speckit.plan           # 定技术栈方案 → plan.md</span></span>
-<span class="line"><span>/speckit.tasks          # 拆可执行任务 → tasks.md</span></span>
-<span class="line"><span>/speckit.implement      # 执行全部任务</span></span></code></pre>
-<p>最适合：需求先行、跨会话、多文件的功能开发，团队要一层标准化的规格。</p>
-<h2 id="superpowers用流程纪律逼出质量">superpowers:用流程纪律逼出质量</h2>
-<p>Jesse Vincent(GitHub <code>obra</code>) 的 <strong>skills 框架</strong>。它不给你命令表，给一套<strong>自动触发</strong>的 skills——agent 一旦识别到该用某 skill 就必须用，把「偷懒跳步」这条路堵死。内核是真正的红绿 TDD + 每个任务派新鲜子代理，两段式审查 (先查规格符合、再查代码质量)。</p>
-<p>Claude Code 装法一行：</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">/plugin</span><span style="color:#032F62"> install</span><span style="color:#032F62"> superpowers@claude-plugins-official</span></span></code></pre>
-<p>强制流水线 (skills 依次自动登场):</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>brainstorming               # 苏格拉底式追问，细化想法 → design doc</span></span>
-<span class="line"><span>using-git-worktrees         # 设计批准后开隔离工作区</span></span>
-<span class="line"><span>writing-plans               # 拆成 2-5 分钟的小任务，带确切路径 + 完整代码</span></span>
-<span class="line"><span>subagent-driven-development # 每任务派新鲜子代理，两段式 review</span></span>
-<span class="line"><span>test-driven-development     # RED → GREEN → REFACTOR，先写失败测试</span></span>
-<span class="line"><span>requesting-code-review      # 对着 plan 审，critical 问题卡住不放行</span></span></code></pre>
-<p>最适合：在意测试纪律和执行严谨度，想防 agent「不写测试 / 静默改需求」。</p>
-<h2 id="gstack把一个-agent-变成一支团队">gstack:把一个 agent 变成一支团队</h2>
-<p>Garry Tan(YC 总裁) 的设置：<strong>23 个专家 + 8 个 power tool</strong>,全是纯 Markdown slash command，无专有 runtime。它赌<strong>结构化 prompt 而非自建工具</strong>才是对的抽象层——每个角色只约束 agent 这一阶段盯一件事，靠视角切换补单一视角的盲区。</p>
-<p>装法 (全局装 + <code>./setup</code>):</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --single-branch</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/garrytan/gstack.git</span><span style="color:#032F62"> ~/.claude/skills/gstack</span><span style="color:#005CC5"> \</span></span>
-<span class="line"><span style="color:#24292E">  &amp;&amp; </span><span style="color:#005CC5">cd</span><span style="color:#032F62"> ~/.claude/skills/gstack</span><span style="color:#24292E"> &amp;&amp; </span><span style="color:#6F42C1">./setup</span></span></code></pre>
-<p>一个 Sprint 里角色依次登场 (Think → Plan → Build → Review → Test → Ship → Reflect):</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/office-hours       # YC 办公时间：这产品该不该做</span></span>
-<span class="line"><span>/plan-ceo-review    # CEO:重想问题本身</span></span>
-<span class="line"><span>/plan-eng-review    # 工程经理：锁架构 + 测试策略</span></span>
-<span class="line"><span>/plan-design-review # 设计师：评设计维度，抓 AI slop</span></span>
-<span class="line"><span>/review             # Staff 工程师：挖生产级 bug</span></span>
-<span class="line"><span>/qa                 # QA:真开浏览器点流程，修完再验</span></span>
-<span class="line"><span>/cso                # 安全官:OWASP + STRIDE 审计</span></span>
-<span class="line"><span>/ship               # 发布工程师：测试 + PR + 覆盖率</span></span></code></pre>
-<p>外加 <code>/codex</code>(拉 OpenAI Codex 做跨模型二次 review)、<code>/careful</code> <code>/freeze</code> <code>/guard</code>(危险命令 / 目录锁护栏) 这类 power tool。最适合：一个人当全栈团队，要多视角决策 + 质量 / 安全 / 发布把关。</p>
-<h2 id="组合与选型">组合与选型</h2>
-<p>三者不互斥，常叠着用：<strong>gstack 多角色起草 → superpowers 头脑风暴 + TDD 执行 → spec-kit 固化成 spec/plan/tasks</strong>。但别为叠而叠，先认领你当前最缺的那一环。</p>
-<p>口诀：<strong>缺规格标准化用 spec-kit，缺执行纪律用 superpowers，缺多视角把关用 gstack。</strong></p>
-</div></div></article><article class="card card-shell" data-href="/posts/260518-agent-vs-workflow/" data-astro-cid-e6jgshqh><a href="/tags/ai/" class="chip" data-astro-cid-e6jgshqh>ai</a><header class="card-meta" data-astro-cid-e6jgshqh><p class="meta" data-astro-cid-e6jgshqh><time datetime="2026-05-18T00:00:00.000Z" data-astro-cid-e6jgshqh>2026-05-18</time><span class="tags" data-astro-cid-e6jgshqh><a href="/tags/ai/" class="tag" data-astro-cid-e6jgshqh>#ai</a><a href="/tags/llm/" class="tag" data-astro-cid-e6jgshqh>#llm</a><a href="/tags/agent/" class="tag" data-astro-cid-e6jgshqh>#agent</a><a href="/tags/architecture/" class="tag" data-astro-cid-e6jgshqh>#architecture</a></span></p><h2 data-astro-cid-e6jgshqh><a href="/posts/260518-agent-vs-workflow/" data-astro-cid-e6jgshqh>Agent vs Workflow：控制流在谁手里</a></h2></header><div class="card-body" data-astro-cid-e6jgshqh><div class="prose" data-astro-cid-e6jgshqh><p>把 LLM 包进应用的写法分两种：<strong>Workflow</strong>（你的代码画好流程图，LLM 只填某些节点）和 <strong>Agent</strong>（LLM 自己决定下一步调哪个工具、什么时候停）。两者长得很像 —— 都接输入、都调 LLM、都返结果。本质差异只有一条：<strong>下一步该干什么，是你的代码决定，还是 LLM 自己决定</strong>。这条线划在哪，决定了你在写哪种东西。</p>
-<p>Anthropic 把两者合称 <em>agentic systems</em>，但坚持把 workflow 和 agent 分清楚 —— 它们的成本、延迟、可控性差着一个数量级。</p>
-<h2 id="控制流在谁手里">控制流在谁手里</h2>
-<p><strong>Workflow：控制流写死在你的代码里。</strong></p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>用户输入</span></span>
-<span class="line"><span>  ↓</span></span>
-<span class="line"><span>你的代码：调 LLM 提取意图</span></span>
-<span class="line"><span>  ↓</span></span>
-<span class="line"><span>你的代码：switch case 分发</span></span>
-<span class="line"><span>  ↓</span></span>
-<span class="line"><span>你的代码：调对应函数</span></span>
-<span class="line"><span>  ↓</span></span>
-<span class="line"><span>返回</span></span></code></pre>
-<p>LLM 只是流程里的一个 <code>text-in / text-out</code> 节点。流程图你画，模型填格子。</p>
-<p><strong>Agent：控制流在 LLM 手里。</strong></p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>用户目标</span></span>
-<span class="line"><span>  ↓</span></span>
-<span class="line"><span>LLM 决定：调哪个工具、给什么参数</span></span>
-<span class="line"><span>  ↓</span></span>
-<span class="line"><span>工具返回结果</span></span>
-<span class="line"><span>  ↓</span></span>
-<span class="line"><span>LLM 决定：要不要继续，继续就调下一个</span></span>
-<span class="line"><span>  ↓</span></span>
-<span class="line"><span>（循环，直到 LLM 说"完了"）</span></span></code></pre>
-<p>你的代码只负责执行 LLM 给的指令。每一步「下一步干嘛」由模型自己判断。</p>
-<p>判准：把工作流画出来 —— <strong>如果存在「LLM 决定要不要进下一步 / 进哪一步」的节点 = Agent；只有「LLM 帮我填空 / 分类 / 改写」的节点 = Workflow</strong>。</p>
-<h2 id="五件套model--prompt--tools--memory--orchestrator">五件套：Model + Prompt + Tools + Memory + Orchestrator</h2>
-<p>Agent 的最小完备架构。少一个就跑不起来：</p>
-<table>
-<thead>
-<tr>
-<th>组件</th>
-<th>干嘛</th>
-<th>工程上最容易翻车的点</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Model</strong></td>
-<td>决策核心；要支持 Function Calling</td>
-<td>指令遵循 / 工具选择准确率</td>
-</tr>
-<tr>
-<td><strong>Prompt</strong></td>
-<td>system prompt + tool 描述 + few-shot</td>
-<td>工具描述写糊 → Agent 调错或调不出</td>
-</tr>
-<tr>
-<td><strong>Tools</strong></td>
-<td>真正改变外部世界的接口（读写文件、调 API、跑 SQL）</td>
-<td>工具粒度 / 错误信息可读性</td>
-</tr>
-<tr>
-<td><strong>Memory</strong></td>
-<td>工作记忆（context）+ 短期（会话）+ 长期（跨会话）</td>
-<td>塞太多炸 context，塞太少失忆</td>
-</tr>
-<tr>
-<td><strong>Orchestrator</strong></td>
-<td>主循环：把上面四个串起来跑</td>
-<td>最大轮数 / 超时 / 错误重试 / human-in-the-loop</td>
-</tr>
-</tbody>
-</table>
-<p>OpenAI 的 <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">Practical guide</a> 只列三件套（Model / Tools / Instructions），把 Memory 和 Orchestrator 视作框架默认配置。从底层实现角度五件套缺一不可；从 API 使用者角度三件套是你能感知到的部分 —— 别被简化版误导以为不存在剩下两个。</p>
-<p>反直觉的踩坑权重：<strong>大部分 Agent 做不好不是模型不够强，是 tool 描述写得稀烂 + memory 策略乱设计</strong>。换模型贵又简单，写描述便宜又关键。</p>
-<h2 id="react-循环agent-的心跳">ReAct 循环：Agent 的心跳</h2>
-<p><code>Thought → Action → Observation</code> 三拍循环，是当前几乎所有 Agent 框架的内核：</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>┌─────────────────────────────────────────┐</span></span>
-<span class="line"><span>│  Thought      —— 我现在该干嘛？          │</span></span>
-<span class="line"><span>│     ↓                                    │</span></span>
-<span class="line"><span>│  Action       —— 调 tool X，参数 {...}   │</span></span>
-<span class="line"><span>│     ↓                                    │</span></span>
-<span class="line"><span>│  Observation  —— 工具返回了 Y            │</span></span>
-<span class="line"><span>│     ↓                                    │</span></span>
-<span class="line"><span>│  （回到 Thought，直到决定 Finish）        │</span></span>
-<span class="line"><span>└─────────────────────────────────────────┘</span></span></code></pre>
-<p>每一轮 Orchestrator 把 <code>[目标 + 工具列表 + 历史 Thought/Action/Observation]</code> 整包扔给 Model，Model 输出下一个 Thought + Action 或最终答案。<strong>模型本身无状态</strong>，所有「记忆」都靠 Orchestrator 把历史拼回 prompt 里 —— 这也是为什么 context window 总不够用，也是为什么 Agent 的 token 成本随轮数指数增长。</p>
-<p>Claude Code 跑一句「把 User 的 email 字段改成 unique」内部大致就是：</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Thought: 先定位 User 在哪</span></span>
-<span class="line"><span>Action:  Grep "class User"</span></span>
-<span class="line"><span>Observation: src/User.php:12</span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>Thought: 看现在 email 怎么定义的</span></span>
-<span class="line"><span>Action:  Read src/User.php</span></span>
-<span class="line"><span>Observation: &lt;文件内容&gt;</span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>Thought: 字段约束在 migration 不在 model，找 migration</span></span>
-<span class="line"><span>Action:  Grep "users" 在 migration 目录</span></span>
-<span class="line"><span>Observation: 2025_01_users_table.php</span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>Thought: 写新 migration 加 unique</span></span>
-<span class="line"><span>Action:  Write add_unique_to_users_email.php</span></span>
-<span class="line"><span>Observation: ok</span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>Thought: 跑测试确认</span></span>
-<span class="line"><span>Action:  Bash 跑测试</span></span>
-<span class="line"><span>Observation: 失败 —— 现有数据里有 3 行重复 email</span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>Thought: 那要先去重再加约束，改方案</span></span>
-<span class="line"><span>Action:  Edit migration，先 DELETE 重复行再 ALTER</span></span>
-<span class="line"><span>...</span></span></code></pre>
-<p>每步「下一步该干嘛」全是模型根据上一步 Observation 自己决定的 —— 没人写死 <code>if grep_success then read</code>。报错也是模型自己看到 Observation 后调整策略，不是你代码 <code>catch</code> 的。<strong>Agent 与 Workflow 的本质差异，在终端里就长这样</strong>。</p>
-<h2 id="什么时候真的需要-agent">什么时候真的需要 Agent</h2>
-<p>Anthropic 和 OpenAI 在这点上罕见地一致：<strong>能用 Workflow 跑通的就不要上 Agent</strong>。控制流的不确定性是 Agent 所有成本和风险的来源 —— 慢、贵、不可预测。</p>
-<table>
-<thead>
-<tr>
-<th>场景</th>
-<th>选什么</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>用户提一个明确问题，答完就完</td>
-<td>直接调 LLM API</td>
-</tr>
-<tr>
-<td>流程固定，只是某几步要 LLM 抽信息 / 总结 / 分类</td>
-<td><strong>Workflow</strong> + LLM 节点（LangGraph 这类）</td>
-</tr>
-<tr>
-<td>任务能拆但步骤不确定，路径依赖中间结果</td>
-<td><strong>Agent</strong></td>
-</tr>
-<tr>
-<td>需要试错 / 自我纠错 / 调多个外部系统</td>
-<td><strong>Agent</strong></td>
-</tr>
-<tr>
-<td>单步深推理（数学 / 代码）</td>
-<td><strong>Reasoning model 直调</strong>，不需要 Agent</td>
-</tr>
-</tbody>
-</table>
-<p>判准：<strong>「下一步该做什么」如果你能提前画清楚流程图，就不是 Agent 该解决的问题</strong>。</p>
-<h2 id="参考">参考</h2>
-<ul>
-<li>Anthropic <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a></li>
-<li>OpenAI <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">A practical guide to building agents</a>（PDF）</li>
-<li><a href="https://github.com/anthropics/anthropic-cookbook/tree/main/patterns/agents">anthropic-cookbook/patterns/agents</a></li>
-</ul>
-</div></div></article><article class="card card-shell" data-href="/posts/260518-review-over-prompt/" data-astro-cid-e6jgshqh><a href="/tags/ai/" class="chip" data-astro-cid-e6jgshqh>ai</a><header class="card-meta" data-astro-cid-e6jgshqh><p class="meta" data-astro-cid-e6jgshqh><time datetime="2026-05-18T00:00:00.000Z" data-astro-cid-e6jgshqh>2026-05-18</time><span class="tags" data-astro-cid-e6jgshqh><a href="/tags/ai/" class="tag" data-astro-cid-e6jgshqh>#ai</a><a href="/tags/llm/" class="tag" data-astro-cid-e6jgshqh>#llm</a><a href="/tags/agent/" class="tag" data-astro-cid-e6jgshqh>#agent</a><a href="/tags/prompt-engineering/" class="tag" data-astro-cid-e6jgshqh>#prompt-engineering</a></span></p><h2 data-astro-cid-e6jgshqh><a href="/posts/260518-review-over-prompt/" data-astro-cid-e6jgshqh>Agent 写代码时代：review 比 prompt 值钱</a></h2></header><div class="card-body" data-astro-cid-e6jgshqh><div class="prose" data-astro-cid-e6jgshqh><p>Reasoning model 让 prompt 技巧失效已是共识（CoT、persona 反而拖性能）。更大的变化在另一边 —— agent 一天写出比 2024 一整周还多的代码，看起来都很 idiomatic。<strong>瓶颈从「模型懂不懂我」换成了「我看不看得出它错」</strong>。</p>
-<h2 id="把力气从-prompt-转到-context-engineering">把力气从 prompt 转到 context engineering</h2>
-<p>省下 prompt 技巧的力气，花在塞进 context 的内容质量：</p>
-<ul>
-<li><strong>任务定义</strong> —— 模糊需求 = 在错的方向上 deep think 几千 tokens</li>
-<li><strong>约束 / 边界</strong> —— <code>必须 PHP 8.2</code>、<code>不能改 schema</code>、<code>通过 tests/UserTest.php</code></li>
-<li><strong>输出格式</strong> —— 显式 JSON / 表格 / 仅函数体</li>
-<li><strong>Thinking budget</strong> —— Claude <code>budget_tokens</code> / GPT-5 <code>reasoning_effort</code> / Gemini <code>thinking_config</code>。Token 成本暴跌，但思考预算成了新成本中心；简单任务别开 high</li>
-<li><strong>上下文质量</strong> —— garbage in, deeply-reasoned garbage out</li>
-</ul>
-<h2 id="review-是新护城河">Review 是新护城河</h2>
-<p>Agent 写 PR，你 merge。Agent 不签字，<strong>你签字</strong>。看不出问题就是你的问题，没有「AI 写错了」这个免责条款。</p>
-<p>Agent 最爱踩的雷（PHP / Laravel 视角）：</p>
-<table>
-<thead>
-<tr>
-<th>类型</th>
-<th>典型样子</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>N+1</td>
-<td>测试都过，本地慢 200ms，prod 上炸</td>
-</tr>
-<tr>
-<td>静默 scope creep</td>
-<td>让它修一个 method，顺手「改进」旁边三个</td>
-</tr>
-<tr>
-<td>幻觉 API</td>
-<td>用了 Laravel 里不存在但听起来很像的方法</td>
-</tr>
-<tr>
-<td>删测试</td>
-<td>测试碍它的事，agent 默默改 / 删，PR diff 漏看</td>
-</tr>
-<tr>
-<td>过度抽象</td>
-<td>一个 if 包成三层 strategy pattern</td>
-</tr>
-<tr>
-<td>危险 migration</td>
-<td>加 NOT NULL 列在 5000 万行表上，本地秒过 prod 锁半小时</td>
-</tr>
-<tr>
-<td>摘 middleware</td>
-<td>改 controller 时把 auth / validation 顺手干掉</td>
-</tr>
-<tr>
-<td>放宽类型</td>
-<td><code>int</code> 改 <code>int|null</code> 让测试过，业务不该 null</td>
-</tr>
-</tbody>
-</table>
-<p>这些都不是 prompt 写得不好导致，是 review 没看出来。<strong>再好的 prompt 也防不住</strong>。</p>
-<p>2026 的「好 review」不是逐行读完，是几个具体动作：</p>
-<ul>
-<li>读 diff 时先问「<strong>我没让它改的它改了吗</strong>」—— 比「它写的对吗」更重要</li>
-<li>对 agent 盲区有 muscle memory —— 它爱过度抽象、爱兜底 try/catch、爱删测试、爱写「为了向后兼容」的 if</li>
-<li><strong>守 invariants 而不是守语法</strong> —— 类型对 / 测试过 / lint 过都没用，问「我的业务规则还成立吗」</li>
-<li>怀疑「太像样」的代码 —— agent 最危险的输出是 idiomatic 到让你想直接 approve 的</li>
-</ul>
-<h2 id="一句话">一句话</h2>
-<p><strong>2024 年「会写代码」值钱，2025 年「会用 AI 写代码」值钱，2026 年「会判断 AI 写的代码对不对」值钱。</strong></p>
-<p>写代码的肌肉记忆贬值最快；taste、code smell 嗅觉、review 时的怀疑反射，越来越值钱。</p>
+<p>这一区分来自项目文档描述的工作流。三个项目都覆盖多个开发阶段，表中列的是各自可以直接用来检查上述问题的机制。判断是否值得引入时，可以拿最近一次返工对照，找出本来在哪个检查点有机会发现问题。</p>
 </div></div></article></div><p class="back" data-astro-cid-aezt6mnq><a href="/tags/" data-astro-cid-aezt6mnq>← all tags</a> · <a href="/" data-astro-cid-aezt6mnq>index</a></p></main><footer class="site-footer"><span>© <a href="https://zyf.im" target="_blank" rel="noopener noreferrer">ZYF.IM</a></span><span>·</span><span>source on <a href="https://github.com/imzyf/til.zyf.im" target="_blank" rel="noopener noreferrer">GitHub</a></span><span>·</span><span>designed &amp; built with <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code</a></span></footer><script>
       (() => {
         const enhance = () => {

@@ -1,6 +1,4 @@
 <?php
-// 给一张图加右下角文字水印
-// 用法：php watermark.php <input> <output.png>
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -11,20 +9,20 @@ if ($argc < 3) {
     exit(1);
 }
 
-[, $in, $out] = $argv;
-
-$bg = Image::newFromFile($in);
-
-$txt = Image::text('© imzyf 2026', [
-    'font'  => 'Sans Bold 28',
-    'width' => $bg->width - 80,    // word-wrap 边界
-    'align' => 'high',             // 右对齐
-    'rgba'  => true,
+[, $input, $output] = $argv;
+$background = Image::newFromFile($input);
+$text = Image::text('Sample watermark', [
+    'font' => 'Sans Bold 28',
+    'rgba' => true,
 ]);
 
-$bg->composite($txt, 'over', [
-    'x' => 40,
-    'y' => $bg->height - $txt->height - 40,
-])->writeToFile($out);
+$margin = 24;
+$x = $background->width - $text->width - $margin;
+$y = $background->height - $text->height - $margin;
 
-echo "wrote {$out}\n";
+if ($x < $margin || $y < $margin) {
+    fwrite(STDERR, "The watermark does not fit on this image.\n");
+    exit(1);
+}
+
+$background->composite($text, 'over', ['x' => $x, 'y' => $y])->writeToFile($output);

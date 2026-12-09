@@ -7,58 +7,11 @@
         sync();
         addEventListener("scroll", sync, { passive: true });
       })();
-    </script><div class="site-header-bar"><header class="site-header"><div class="site-brand"><a href="/" class="site-title" aria-label="TIL — Today I Learned">T<span class="til-x"><span>oday</span></span><span class="til-x"><span>&nbsp;</span></span>I<span class="til-x"><span>&nbsp;</span></span>L<span class="til-x"><span>earned</span></span></a><span class="site-tagline">want to remember, and might want to share.</span></div><nav class="site-nav"><a href="/archives/">archives</a><a href="/tags/" class="active">tags</a><a href="/search/">search</a></nav></header></div><main class="site-main width-note"><h1 class="page-title no-mark" data-astro-cid-aezt6mnq>#postgresql</h1><p class="page-lede" data-astro-cid-aezt6mnq>1 note</p><div class="note-stack" data-astro-cid-aezt6mnq><article class="card card-shell" data-href="/posts/260526-concat-null-mysql-vs-postgres/" data-astro-cid-e6jgshqh><a href="/tags/postgresql/" class="chip" data-astro-cid-e6jgshqh>postgresql</a><header class="card-meta" data-astro-cid-e6jgshqh><p class="meta" data-astro-cid-e6jgshqh><time datetime="2026-05-26T00:00:00.000Z" data-astro-cid-e6jgshqh>2026-05-26</time><span class="tags" data-astro-cid-e6jgshqh><a href="/tags/postgresql/" class="tag" data-astro-cid-e6jgshqh>#postgresql</a><a href="/tags/mysql/" class="tag" data-astro-cid-e6jgshqh>#mysql</a></span></p><h2 data-astro-cid-e6jgshqh><a href="/posts/260526-concat-null-mysql-vs-postgres/" data-astro-cid-e6jgshqh>CONCAT 遇到 NULL：MySQL vs PostgreSQL</a></h2></header><div class="card-body" data-astro-cid-e6jgshqh><div class="prose" data-astro-cid-e6jgshqh><p><code>CONCAT(a, NULL, b)</code> 在 MySQL 是 <code>NULL</code>，在 PostgreSQL 是 <code>'ab'</code>。<strong>默认行为相反</strong>，跨库写 SQL 极易踩。</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#6A737D">-- MySQL 8.0</span></span>
-<span class="line"><span style="color:#D73A49">SELECT</span><span style="color:#005CC5"> CONCAT</span><span style="color:#24292E">(</span><span style="color:#032F62">'hello'</span><span style="color:#24292E">, </span><span style="color:#D73A49">NULL</span><span style="color:#24292E">, </span><span style="color:#032F62">'world'</span><span style="color:#24292E">);  </span><span style="color:#6A737D">-- NULL</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#6A737D">-- PostgreSQL 16</span></span>
-<span class="line"><span style="color:#D73A49">SELECT</span><span style="color:#005CC5"> CONCAT</span><span style="color:#24292E">(</span><span style="color:#032F62">'hello'</span><span style="color:#24292E">, </span><span style="color:#D73A49">NULL</span><span style="color:#24292E">, </span><span style="color:#032F62">'world'</span><span style="color:#24292E">);  </span><span style="color:#6A737D">-- 'helloworld'</span></span></code></pre>
-<h2 id="为什么相反">为什么相反</h2>
-<p>SQL 标准守三值逻辑：<code>NULL</code> 表示「未知」，未知和任何值拼接结果仍是未知，所以传染整个表达式。MySQL 的 <code>CONCAT</code> 按这条走；PostgreSQL 引入 <code>CONCAT()</code> 时刻意违反标准 —— 文档直接写 <em>NULL arguments are ignored</em> —— 理由是实战拼姓名 / 地址 / URL 时 NULL 传染几乎从来不是想要的行为。</p>
-<p><code>||</code> 是 SQL 标准的字符串拼接操作符，两个 DB 都让 NULL 传染：</p>
-<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#6A737D">-- PostgreSQL</span></span>
-<span class="line"><span style="color:#D73A49">SELECT</span><span style="color:#032F62"> 'hello'</span><span style="color:#D73A49"> ||</span><span style="color:#D73A49"> NULL</span><span style="color:#D73A49"> ||</span><span style="color:#032F62"> 'world'</span><span style="color:#24292E">;  </span><span style="color:#6A737D">-- NULL</span></span></code></pre>
-<p>MySQL 默认 <code>||</code> 是逻辑 OR，要 <code>SET sql_mode = 'PIPES_AS_CONCAT'</code> 才当拼接 —— 所以 MySQL 项目里基本看不到 <code>||</code> 拼字符串。</p>
-<p>记口诀：<strong><code>CONCAT</code> 跨库不一致，<code>||</code> 跨库一致传染</strong>。</p>
-<h2 id="写法对照">写法对照</h2>
-<table>
-<thead>
-<tr>
-<th>写法</th>
-<th>MySQL</th>
-<th>PostgreSQL</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>CONCAT(a, NULL, b)</code></td>
-<td><code>NULL</code></td>
-<td><code>'ab'</code></td>
-</tr>
-<tr>
-<td><code>CONCAT_WS(',', a, NULL, b)</code></td>
-<td><code>'a,b'</code></td>
-<td><code>'a,b'</code></td>
-</tr>
-<tr>
-<td><code>CONCAT_WS(NULL, 'a', 'b')</code></td>
-<td><code>NULL</code></td>
-<td><code>NULL</code></td>
-</tr>
-<tr>
-<td><code>CONCAT_WS(',', 'a', '', 'b')</code></td>
-<td><code>'a,,b'</code></td>
-<td><code>'a,,b'</code></td>
-</tr>
-<tr>
-<td><code>a || NULL || b</code></td>
-<td>逻辑 OR</td>
-<td><code>NULL</code></td>
-</tr>
-</tbody>
-</table>
-<p><code>CONCAT_WS</code> 跨库一致：其余 NULL 自动跳过，但<strong>分隔符自己是 NULL 整表达式仍是 NULL</strong>、<strong>空串保留不当 NULL</strong> —— 想把空串也跳过，外层先 <code>NULLIF(col, '')</code>。</p>
-<p>最常踩 <code>CONCAT(first_name, ' ', middle_name, ' ', last_name)</code> —— <code>middle_name</code> 为 <code>NULL</code> 时整个名字消失，前端只显示空白，业务侧不报错。改 <code>CONCAT_WS(' ', first_name, middle_name, last_name)</code> 立刻修好。</p>
+    </script><div class="site-header-bar"><header class="site-header"><div class="site-brand"><a href="/" class="site-title" aria-label="TIL — Today I Learned">T<span class="til-x"><span>oday</span></span><span class="til-x"><span>&nbsp;</span></span>I<span class="til-x"><span>&nbsp;</span></span>L<span class="til-x"><span>earned</span></span></a><span class="site-tagline">want to remember, and might want to share.</span></div><nav class="site-nav"><a href="/archives/">archives</a><a href="/tags/" class="active">tags</a><a href="/search/">search</a></nav></header></div><main class="site-main width-note"><h1 class="page-title no-mark" data-astro-cid-aezt6mnq>#postgresql</h1><p class="page-lede" data-astro-cid-aezt6mnq>1 note</p><div class="note-stack" data-astro-cid-aezt6mnq><article class="card card-shell" data-href="/posts/260526-concat-null-mysql-vs-postgres/" data-astro-cid-e6jgshqh><a href="/tags/postgresql/" class="chip" data-astro-cid-e6jgshqh>postgresql</a><header class="card-meta" data-astro-cid-e6jgshqh><p class="meta" data-astro-cid-e6jgshqh><time datetime="2026-05-26T00:00:00.000Z" data-astro-cid-e6jgshqh>2026-05-26</time><span class="updated" data-astro-cid-e6jgshqh>updated <time datetime="2026-12-09T00:00:00.000Z" data-astro-cid-e6jgshqh>2026-12-09</time></span><span class="tags" data-astro-cid-e6jgshqh><a href="/tags/postgresql/" class="tag" data-astro-cid-e6jgshqh>#postgresql</a><a href="/tags/mysql/" class="tag" data-astro-cid-e6jgshqh>#mysql</a></span></p><h2 data-astro-cid-e6jgshqh><a href="/posts/260526-concat-null-mysql-vs-postgres/" data-astro-cid-e6jgshqh>CONCAT 遇到 NULL 时 MySQL 返回 NULL，PostgreSQL 跳过参数</a></h2></header><div class="card-body" data-astro-cid-e6jgshqh><div class="prose" data-astro-cid-e6jgshqh><p><a href="https://dev.mysql.com/doc/refman/8.4/en/string-functions.html#function_concat"><code>CONCAT('a', NULL, 'b')</code> 在 MySQL</a> 返回 <code>NULL</code>，<a href="https://www.postgresql.org/docs/current/functions-string.html">在 PostgreSQL</a> 返回 <code>'ab'</code>。迁移查询时，要先决定空值应该让整段结果为空，还是只省略对应字段。</p>
+<p>拼完整姓名时，如果中间名为空就要省略它和对应的分隔符，可以用两个数据库都支持的写法。</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#D73A49">SELECT</span><span style="color:#24292E"> CONCAT_WS(</span><span style="color:#032F62">' '</span><span style="color:#24292E">, first_name, middle_name, last_name)</span></span>
+<span class="line"><span style="color:#D73A49">FROM</span><span style="color:#24292E"> people;</span></span></code></pre>
+<p><code>CONCAT_WS</code> 会跳过分隔符之后的 <code>NULL</code> 参数。如果分隔符是 <code>NULL</code>，结果为 <code>NULL</code>。空字符串仍作为一个值保留，如果业务也要跳过空字符串，可以把对应参数写成 <code>NULLIF(middle_name, '')</code>。</p>
 </div></div></article></div><p class="back" data-astro-cid-aezt6mnq><a href="/tags/" data-astro-cid-aezt6mnq>← all tags</a> · <a href="/" data-astro-cid-aezt6mnq>index</a></p></main><footer class="site-footer"><span>© <a href="https://zyf.im" target="_blank" rel="noopener noreferrer">ZYF.IM</a></span><span>·</span><span>source on <a href="https://github.com/imzyf/til.zyf.im" target="_blank" rel="noopener noreferrer">GitHub</a></span><span>·</span><span>designed &amp; built with <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code</a></span></footer><script>
       (() => {
         const enhance = () => {
